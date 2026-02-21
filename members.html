@@ -1,0 +1,344 @@
+html
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Members | Ultimate Research Network (URN)</title>
+  <meta name="description" content="Meet members of the Ultimate Research Network (URN): profiles, research interests, and links to Google Scholar, ORCID, and LinkedIn." />
+
+  <link rel="canonical" href="https://urnetwork.github.io/members.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://urnetwork.github.io/members.html" />
+  <meta property="og:title" content="Members | Ultimate Research Network (URN)" />
+  <meta property="og:description" content="Meet URN members and view their academic profiles." />
+  <meta property="og:image" content="https://urnetwork.github.io/assets/img/urn-logo.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Members | Ultimate Research Network (URN)" />
+  <meta name="twitter:description" content="Meet URN members and view their academic profiles." />
+  <meta name="twitter:image" content="https://urnetwork.github.io/assets/img/urn-logo.jpg" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* Page-specific additions (safe, small) */
+    .member-card{ gap:12px; }
+    .member-photo{
+      width:78px;
+      height:78px;
+      border-radius:999px; /* circular */
+      border:2px solid rgba(31,60,255,.18);
+      box-shadow:var(--shadow-1);
+      flex:0 0 auto;
+    }
+    .member-bio{
+      color:var(--muted);
+      font-size:14px;
+      margin:0;
+    }
+    .member-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:6px;
+    }
+    .pill-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(17,24,39,.03);
+      text-decoration:none;
+      color:var(--text);
+      font-size:13px;
+    }
+    .pill-link:hover{
+      background:rgba(17,24,39,.06);
+    }
+    .pill-link.primary{
+      border-color:rgba(31,60,255,.22);
+      background:rgba(31,60,255,.08);
+    }
+    .pill-dot{
+      width:8px;
+      height:8px;
+      border-radius:999px;
+      background:rgba(31,60,255,.55);
+      flex:0 0 auto;
+    }
+    .pill-dot.green{ background:rgba(43,191,102,.60); }
+    .pill-dot.gray{ background:rgba(75,85,99,.55); }
+    .pill-dot.gold{ background:rgba(176,192,128,.75); }
+
+    /* Optional: make the "member-head" align nicer for long bios */
+    .member-head{
+      align-items:flex-start;
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="assets/img/urn-logo.jpg" alt="" loading="lazy" decoding="async">
+        </div>
+
+        <div class="brand-title">
+          <a class="brand-name" href="index.html">Ultimate Research Network (URN)</a>
+          <div class="brand-tag">Research training • Collaboration • Publications</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About URN</a>
+        <a class="nav-link" href="projects.html">Projects</a>
+        <a class="nav-link" href="subgroups.html">Subgroups</a>
+        <a class="nav-link active" href="members.html">Members</a>
+        <a class="nav-link" href="join.html">Join</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <h1>Members</h1>
+        <p class="page-intro">
+          Meet URN members. Profiles listed here include a short bio and links to public academic pages (Google Scholar, ORCID)
+          and professional profiles (LinkedIn), where available.
+        </p>
+
+        <div class="callout" role="note" aria-label="Member privacy note">
+          <div class="callout-title">Privacy note</div>
+          <div class="callout-text">
+            Only information approved for public view is shown here. If you are a member and want an update to your profile,
+            please contact URN with your preferred bio and links.
+          </div>
+        </div>
+
+        <!-- FILTER BAR (works with your existing main.js, optional) -->
+        <div class="toolbar" aria-label="Member tools">
+          <div class="chips" aria-label="Filter by group">
+            <button class="chip active" type="button" data-filter="all">All</button>
+            <button class="chip" type="button" data-filter="training">Training</button>
+            <button class="chip" type="button" data-filter="projects">Projects</button>
+            <button class="chip" type="button" data-filter="publications">Publications</button>
+            <button class="chip" type="button" data-filter="outreach">Outreach</button>
+          </div>
+
+          <div class="search" aria-label="Search members">
+            <input id="memberSearch" type="search" placeholder="Search by name, role, group, or keywords…" autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- MEMBERS GRID -->
+        <div class="members-grid" aria-label="Members list">
+
+          <!-- MEMBER CARD TEMPLATE
+               - Replace image src
+               - Update data- attributes for filtering/search
+               - Update links (use # if not available)
+          -->
+          <article class="member-card"
+            data-group="training,publications"
+            data-name="Member Full Name"
+            data-role="Research Training Coordinator"
+            data-keywords="methods, statistics, academic writing">
+
+            <div class="member-head">
+              <img class="member-photo" src="assets/img/members/member-placeholder.jpg" alt="Member Full Name" loading="lazy" decoding="async">
+
+              <div>
+                <h2 class="member-name">Member Full Name</h2>
+                <p class="member-role">Research Training Coordinator</p>
+
+                <p class="member-bio">
+                  Short bio goes here. Write 2–4 lines: role in URN, research interests, and what they work on (methods, public health,
+                  education, governance, etc.). Keep it simple and public-friendly.
+                </p>
+
+                <div class="member-links" aria-label="Profile links for Member Full Name">
+                  <a class="pill-link primary" href="#" target="_blank" rel="noopener">
+                    <span class="pill-dot"></span> Google Scholar
+                  </a>
+                  <a class="pill-link" href="#" target="_blank" rel="noopener">
+                    <span class="pill-dot green"></span> ORCID
+                  </a>
+                  <a class="pill-link" href="#" target="_blank" rel="noopener">
+                    <span class="pill-dot gray"></span> LinkedIn
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="member-card"
+            data-group="projects"
+            data-name="Member Full Name Two"
+            data-role="Principal Investigator (PI)"
+            data-keywords="survey research, community health, evaluation">
+
+            <div class="member-head">
+              <img class="member-photo" src="assets/img/members/member-placeholder.jpg" alt="Member Full Name Two" loading="lazy" decoding="async">
+
+              <div>
+                <h2 class="member-name">Member Full Name Two</h2>
+                <p class="member-role">Principal Investigator (PI)</p>
+
+                <p class="member-bio">
+                  Short bio goes here. Mention focus area (e.g., education, public health, governance), plus key skills (design, analysis,
+                  writing, peer review).
+                </p>
+
+                <div class="member-links" aria-label="Profile links for Member Full Name Two">
+                  <a class="pill-link primary" href="#" target="_blank" rel="noopener">
+                    <span class="pill-dot"></span> Google Scholar
+                  </a>
+                  <a class="pill-link" href="#" target="_blank" rel="noopener">
+                    <span class="pill-dot green"></span> ORCID
+                  </a>
+                  <a class="pill-link" href="#" target="_blank" rel="noopener">
+                    <span class="pill-dot gray"></span> LinkedIn
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="member-card"
+            data-group="projects"
+            data-name="Member Full Name Two"
+            data-role="Principal Investigator (PI)"
+            data-keywords="survey research, community health, evaluation">
+
+            <div class="member-head">
+              <img class="member-photo" src="assets/img/members/member-placeholder.jpg" alt="Member Full Name Two" loading="lazy" decoding="async">
+
+              <div>
+                <h2 class="member-name">Member Full Name Two</h2>
+                <p class="member-role">Principal Investigator (PI)</p>
+
+                <p class="member-bio">
+                  Short bio goes here. Mention focus area (e.g., education, public health, governance), plus key skills (design, analysis,
+                  writing, peer review).
+                </p>
+
+                <div class="member-links" aria-label="Profile links for Member Full Name Two">
+                  <a class="pill-link primary" href="#" target="_blank" rel="noopener">
+                    <span class="pill-dot"></span> Google Scholar
+                  </a>
+                  <a class="pill-link" href="#" target="_blank" rel="noopener">
+                    <span class="pill-dot green"></span> ORCID
+                  </a>
+                  <a class="pill-link" href="#" target="_blank" rel="noopener">
+                    <span class="pill-dot gray"></span> LinkedIn
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="member-card"
+            data-group="outreach"
+            data-name="Member Full Name Three"
+            data-role="Public Relations Officer"
+            data-keywords="communications, outreach, partnerships">
+
+            <div class="member-head">
+              <img class="member-photo" src="assets/img/members/member-placeholder.jpg" alt="Member Full Name Three" loading="lazy" decoding="async">
+
+              <div>
+                <h2 class="member-name">Member Full Name Three</h2>
+                <p class="member-role">Public Relations Officer</p>
+
+                <p class="member-bio">
+                  Short bio goes here. Mention communications role, outreach focus, and any research interests relevant to URN projects.
+                </p>
+
+                <div class="member-links" aria-label="Profile links for Member Full Name Three">
+                  <a class="pill-link primary" href="#" target="_blank" rel="noopener">
+                    <span class="pill-dot"></span> Google Scholar
+                  </a>
+                  <a class="pill-link" href="#" target="_blank" rel="noopener">
+                    <span class="pill-dot green"></span> ORCID
+                  </a>
+                  <a class="pill-link" href="#" target="_blank" rel="noopener">
+                    <span class="pill-dot gray"></span> LinkedIn
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Add more member-card blocks as needed -->
+
+        </div>
+
+        <div class="section mt-24">
+          <div class="callout" role="note" aria-label="Add or update profile">
+            <div class="callout-title">Add or update your profile</div>
+            <div class="callout-text">
+              Members can request updates by sending: (1) full name, (2) role, (3) a short bio (60–90 words), (4) profile links,
+              and (5) a clear headshot.
+            </div>
+          </div>
+
+          <div class="cta-row mt-12">
+            <a class="btn" href="join.html">Apply to join</a>
+            <a class="btn btn-ghost" href="contact.html">Contact</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-copy">
+          <span>© <span id="year"></span> Ultimate Research Network (URN)</span>
+          <span class="footer-sep">•</span>
+          <span>Under Vinkwell Publishing Company Ltd</span>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer">
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="subgroups.html">Subgroups</a>
+          <a href="members.html">Members</a>
+          <a href="join.html">Join</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer-note">
+        URN members collaborate on training, projects, and publications across applied and social fields.
+      </div>
+
+      <div class="footer-logos" aria-label="Logos">
+        <a class="logo-link" href="index.html" aria-label="Ultimate Research Network">
+          <img class="footer-logo" src="assets/img/urn-logo.jpg" alt="URN logo" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
